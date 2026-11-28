@@ -86,4 +86,15 @@ earphones() {
     bluetoothctl connect 74:D7:13:CD:21:E6
 }
 
+light() {
+    current=$(cat /sys/class/leds/kbd_backlight/brightness)
+    if [ "$current" = "0" ]; then
+        echo 20 | sudo tee /sys/class/leds/kbd_backlight/brightness
+    else
+        echo 0 | sudo tee /sys/class/leds/kbd_backlight/brightness
+    fi
+}
+
 alias ktest='/home/guts/ktest'
+
+alias rebuild='cd ~/fault && aarch64-redhat-linux-gcc -static -o numa_test main.c && cp numa_test ~/initramfs/bin/ && cd ~/initramfs && find . | cpio -o -H newc | gzip > ~/initramfs.cpio.gz && cd ~/fault'
