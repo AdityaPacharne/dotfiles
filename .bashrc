@@ -95,6 +95,8 @@ light() {
     fi
 }
 
+ta() { tmux attach -t "$1"; }
+
 alias ktest='/home/guts/ktest'
 
 alias rebuild='cd ~/fault && aarch64-redhat-linux-gcc -static -o numa_test main.c && cp numa_test ~/initramfs/bin/ && cd ~/initramfs && find . | cpio -o -H newc | gzip > ~/initramfs.cpio.gz && cd ~/fault'
